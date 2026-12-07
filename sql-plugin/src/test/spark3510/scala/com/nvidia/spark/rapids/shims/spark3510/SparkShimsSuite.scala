@@ -31,7 +31,7 @@ class SparkShimsSuite extends AnyFunSuite with FQSuiteName {
   }
 
   test("service provider matches only Spark 3.5.10") {
-    val provider = new SparkShimServiceProvider
+    val provider = new com.nvidia.spark.rapids.shims.spark3510.SparkShimServiceProvider
     assert(provider.matchesVersion("3.5.10"))
     Seq("3.5.1", "3.5.9", "3.5.11", "3.5.10-SNAPSHOT", "4.0.0").foreach { version =>
       assert(!provider.matchesVersion(version))

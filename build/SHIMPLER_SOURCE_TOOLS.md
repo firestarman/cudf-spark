@@ -18,8 +18,8 @@ limitations under the License.
 
 The four Apache-licensed `shimpler_source_*.py` modules in this directory are
 vendored unchanged from the `shimpler-source-tools` directory of public
-`NVIDIA/spark-rapids-common` at merged PR #64 commit
-`2dab44f16f04e96471f6ab63d86fd2495f54bf5c`.
+`NVIDIA/spark-rapids-common` at reviewed commit
+`d8864b22b9e0082381b3b8f1e8f20fe1afe0390f`.
 
 The public POMs no longer include the old Databricks targets. The
 `shimpler_source_targets.py` allowlist is empty, so unknown target names fail

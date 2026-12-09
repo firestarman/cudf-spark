@@ -23,7 +23,7 @@ from asserts import assert_gpu_and_cpu_are_equal_collect
 from data_gen import *
 from fastparquet_utils import get_fastparquet_result_canonicalizer
 from parquet_test_utils import copy_from_local
-from spark_session import spark_version, with_cpu_session, with_gpu_session
+from spark_session import is_before_spark_340, with_cpu_session, with_gpu_session
 
 
 def fastparquet_unavailable():
@@ -166,7 +166,7 @@ def read_parquet(
 
 @pytest.mark.skipif(condition=fastparquet_unavailable(),
                     reason="fastparquet is required for testing fastparquet compatibility")
-@pytest.mark.skipif(condition=spark_version() < "3.4.0",
+@pytest.mark.skipif(condition=is_before_spark_340(),
                     reason="spark.createDataFrame(pandasDF) fails with prior versions of Spark: "
                            "\"AttributeError: 'DataFrame' object has no attribute 'iteritems'. "
                            "Did you mean: 'isetitem'?\"")
@@ -237,7 +237,7 @@ def test_reading_file_written_by_spark_cpu(data_gen, spark_tmp_path):
 
 @pytest.mark.skipif(condition=fastparquet_unavailable(),
                     reason="fastparquet is required for testing fastparquet compatibility")
-@pytest.mark.skipif(condition=spark_version() < "3.4.0",
+@pytest.mark.skipif(condition=is_before_spark_340(),
                     reason="spark.createDataFrame(pandasDF) fails with prior versions of Spark: "
                            "\"AttributeError: 'DataFrame' object has no attribute 'iteritems'. "
                            "Did you mean: 'isetitem'?\"")
